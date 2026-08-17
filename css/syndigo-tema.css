@@ -209,3 +209,12 @@
 .qa-miniatura.tem-ap{border-color:var(--syn-ap);box-shadow:0 0 0 2px var(--syn-ap)}
 .qa-legenda-cor.rt{background-color:var(--syn-rt)}
 .qa-legenda-cor.ap{background-color:var(--syn-ap)}
+
+/* O sphoto.css:412-416 redefine .btn-success com propriedade direta
+   (color:white), e nao pela API de variaveis do Bootstrap. Entao o
+   --bs-btn-color que este tema seta la em cima nunca e lido, e o branco
+   fica em cima do verde novo: 2.02:1, medido no navegador. Precisa ser
+   propriedade direta pra vencer. Vale pro botao Salvar, que e a acao
+   principal da tela de captura. */
+.btn-success{color:#052A00}
+.btn-success:hover{color:#052A00}
