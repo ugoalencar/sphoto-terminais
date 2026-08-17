@@ -1,0 +1,297 @@
+/* ============================================================
+   SPhoto — tema Syndigo
+   Arquivo de sobreposicao. Nao substitui sphoto.css nem qa.css:
+   entra DEPOIS deles e so troca cor.
+
+   Como usar (nos 4 HTMLs: index, qa, monitor, teste-standalone),
+   logo abaixo do link do sphoto.css / qa.css:
+
+       <link rel="stylesheet" href="css/syndigo-tema.css">
+
+   Nada aqui depende de internet.
+   ============================================================ */
+
+:root{
+  /* --- superficies --- */
+  --bg-body:#05121E;        /* era #121212 */
+  --bg-card:#0A1B2A;        /* era #1e1e1e */
+  --bg-input:#0F2739;       /* era #2a2a2a */
+  --border:#1B3A52;         /* era #333    */
+  --text:#E8F0F7;           /* era #e0e0e0 */
+  --text-muted:#6E8799;     /* era #888    */
+
+  /* --- marca --- */
+  --primary:#0473EA;        /* era #1976d2 — azul Syndigo */
+  --success:#38D201;        /* era #28a745 — verde Syndigo */
+  --warning:#F5A524;
+  --danger:#E5484D;
+  --info:#22B8CF;
+
+  /* --- codigos de subpasta (mesma leitura que a equipe ja tem) --- */
+  --syn-rt:#FF7A1A;
+  --syn-is:#22B8CF;
+  --syn-ap:#A855F7;
+  --syn-coding:#F5A524;
+
+  --syn-blue-hi:#2E8FF5;
+  --syn-green-hi:#5BE62B;
+}
+
+/* ---- Bootstrap: os utilitarios que o projeto usa ---- */
+.btn-primary{--bs-btn-bg:#0473EA;--bs-btn-border-color:#0473EA;
+             --bs-btn-hover-bg:#2E8FF5;--bs-btn-hover-border-color:#2E8FF5;
+             --bs-btn-active-bg:#0361C6;--bs-btn-active-border-color:#0361C6}
+.btn-success{--bs-btn-bg:#38D201;--bs-btn-border-color:#38D201;--bs-btn-color:#052A00;
+             --bs-btn-hover-bg:#5BE62B;--bs-btn-hover-border-color:#5BE62B;--bs-btn-hover-color:#052A00;
+             --bs-btn-active-bg:#2FB101;--bs-btn-active-border-color:#2FB101;--bs-btn-active-color:#052A00}
+.btn-outline-danger{--bs-btn-color:#E5484D;--bs-btn-border-color:#3A2226;
+                    --bs-btn-hover-bg:#E5484D;--bs-btn-hover-border-color:#E5484D}
+.text-primary{color:#2E8FF5!important}
+.text-success{color:#5BE62B!important}
+.bg-dark{background-color:#0A1B2A!important}
+.table{--bs-table-color:var(--text);--bs-table-bg:transparent;
+       --bs-table-border-color:#12293C;--bs-table-hover-bg:rgba(4,115,234,.10)}
+.form-control,.form-select,.input-group-text{
+  background-color:var(--bg-input);border-color:var(--border);color:var(--text)}
+.form-control:focus,.form-select:focus{
+  background-color:var(--bg-input);border-color:#0473EA;color:var(--text);
+  box-shadow:0 0 0 .2rem rgba(4,115,234,.25)}
+.form-control::placeholder{color:var(--text-muted)}
+.form-check-input:checked{background-color:#38D201;border-color:#38D201}
+.modal-content{border:1px solid var(--border)}
+.alert-info{background-color:rgba(34,184,207,.10);border-color:rgba(34,184,207,.35);color:#8FE3EF}
+.alert-danger{background-color:rgba(229,72,77,.10);border-color:rgba(229,72,77,.35);color:#FF9A9D}
+
+/* ---- header ---- */
+.header{
+  background-color:#081726;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(4,115,234,.35);
+}
+.header-title{letter-spacing:-.005em}
+.header-versao{color:var(--text-muted)}
+
+/* GTIN, OS, nome de arquivo e porta: numero longo lido contra codigo de
+   barras nao pode dancar na tela — largura de digito fixa. */
+#inputGtin,#inputOs,#inputQtdeGtin,
+#infoNome,#infoResolucao,#infoTamanho,#infoData,
+.frame .cap .n{
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+}
+#inputGtin{font-size:16px}
+
+/* ---- codigos de subpasta ---- */
+.legenda-cores-cor.coding{background-color:var(--syn-coding)!important}
+.legenda-cores-cor.rt{background-color:var(--syn-rt)!important}
+.legenda-cores-cor.is{background-color:var(--syn-is)!important}
+.legenda-cores-cor.ap{background-color:var(--syn-ap)!important}
+.check-subpasta-wrapper.rt label{color:var(--syn-rt)}
+.check-subpasta-wrapper.is label{color:var(--syn-is)}
+.check-subpasta-wrapper.ap label{color:var(--syn-ap)}
+.subpasta-preview-item.rt img{border-color:var(--syn-rt);box-shadow:0 0 0 1px var(--syn-rt)}
+.subpasta-preview-item.is img{border-color:var(--syn-is);box-shadow:0 0 0 1px var(--syn-is)}
+.subpasta-preview-item.ap img{border-color:var(--syn-ap);box-shadow:0 0 0 1px var(--syn-ap)}
+.miniatura.tem-coding{border-color:var(--syn-coding)}
+
+/* ---- QA Hub ---- */
+.qa-top-tab-btn[aria-selected="true"],.qa-top-tab-btn.ativa{
+  background-color:rgba(4,115,234,.22)}
+.qa-gtin-item.ativo{background-color:rgba(4,115,234,.14)}
+/* texto escuro: o ciano Syndigo e claro demais para branco em cima
+   (2.4:1). O mesmo tratamento que .qa-destino-brasil ja recebia. */
+.qa-destino-eua{background-color:var(--syn-is);color:#04101A}
+.qa-destino-brasil{background-color:#38D201;color:#052A00}
+.qa-acao-mini.coding{border-color:var(--syn-coding);color:var(--syn-coding)}
+
+/* ---- foco visivel de teclado (a estacao e usada muito no tab) ---- */
+:focus-visible{outline:2px solid #2E8FF5;outline-offset:2px}
+
+/* ---- trilho: componente sugerido pelo material de marca da Syndigo
+   (indicador de etapa Capturada > Finalizada > QA > Enviada), nunca
+   implementado em nenhum HTML/JS dos tres pacotes. Removido por ser
+   codigo morto. */
+
+/* Respeita "reduzir movimento", mas preserva os indicadores de processamento:
+   sao o unico sinal de "esta rodando" das telas. Congelados, o operador nao
+   distingue processando de travado e clica de novo. */
+@media (prefers-reduced-motion:reduce){
+  *:not(.loading-spinner):not(.qa-girando){transition:none!important;animation:none!important}
+}
+
+/* ============================================================
+   Residuos hardcoded do SPhoto
+
+   O :root la em cima resolve tudo que USA variavel. Estes pontos
+   escrevem o hex direto no sphoto.css, entao a redefinicao nao os
+   alcanca e precisam de seletor proprio aqui.
+
+   Nao "arrume" isso editando o sphoto.css: ele e byte-identico ao de
+   c:\sphoto-terminais e d:\syndi_qa, e editar aqui cria divergencia
+   silenciosa entre os tres pacotes.
+   ============================================================ */
+
+:root{
+  /* poco escuro: fundo do modal de imagem. A foto tem que ser
+     a coisa mais clara da tela, senao a avaliacao de cor do produto fica
+     enviesada pelo entorno. */
+  --syn-poco:#04101A;
+}
+
+/* ---- superficies que renderizam ---- */
+.table th{background-color:var(--bg-input)}
+.input-group-text{background-color:var(--bg-input)}
+.legenda-cores{background-color:var(--bg-input)}
+.form-control:read-only{background-color:var(--bg-input)}
+.form-control::placeholder{color:var(--text-muted)}
+.form-text{color:var(--text-muted)}
+
+#modalImagem .modal-content{background-color:var(--syn-poco)}
+#modalImagem .modal-body{background-color:var(--syn-poco)}
+
+.info-imagem .separator{color:var(--border)}
+
+::-webkit-scrollbar-thumb{background:var(--border)}
+::-webkit-scrollbar-thumb:hover{background:#2A5578}
+
+/* ---- hover ----
+   sem isto o hover do CSS proprio diverge do hover que o overlay ja
+   define para os botoes Bootstrap la em cima */
+.btn-primary:hover{background-color:#0361C6;border-color:#0361C6}
+.btn-success:hover{background-color:#2FB101;border-color:#2FB101}
+
+/* ---- status badges (js/app.js:1230 monta 'status-badge status-<status>') ----
+   Renderizam de verdade; a Task 2 os tratou como inertes por engano.
+   .status-badge da color:white, entao todo fundo claro daqui precisa de
+   texto escuro proprio - o verde Syndigo com branco em cima da ~2:1. */
+.status-aberto{background-color:var(--danger)}
+.status-salvo{background-color:var(--warning);color:var(--syn-poco)}
+.status-finalizado{background-color:var(--success);color:#052A00}
+.status-retrabalho{background-color:var(--bg-card);border-color:var(--border)}
+.nav-tabs .nav-link:hover{border-bottom-color:var(--border)}
+
+/* ============================================================
+   Codigos de subpasta que sobraram, e uma correcao de contraste
+   ============================================================ */
+
+/* .miniatura.tem-rt / .tem-ap existem no sphoto.css e SAO aplicadas: o
+   js/app.js:1042-1046 monta a classe dinamicamente por concatenacao
+   ('tem-' + tag.toLowerCase()), entao nao aparecem num grep da string
+   literal no HTML. As regras abaixo sao necessarias, nao defensivas. */
+.miniatura.tem-rt{border-color:var(--syn-rt);box-shadow:0 0 0 2px var(--syn-rt)}
+.miniatura.tem-ap{border-color:var(--syn-ap);box-shadow:0 0 0 2px var(--syn-ap)}
+
+/* .tag-badge tambem e inerte hoje, mesma justificativa */
+.tag-badge.tag-rt{background-color:var(--syn-rt)}
+.tag-badge.tag-is{background-color:var(--syn-is)}
+.tag-badge.tag-ap{background-color:var(--syn-ap)}
+
+/* CORRECAO DE CONTRASTE (qa.css:345-346, renderiza — qa.html tem 2 usos)
+   Os botoes usam color:#fff sobre var(--success). Com o verde novo
+   #38D201 o contraste cai de 3.13:1 para 2.02:1 — ilegivel. Texto
+   escuro, o mesmo padrao que o material ja usa em .btn-success. */
+.qa-destino-btn.recorte.ativa,
+.qa-destino-btn.mockup.ativa{color:#052A00}
+
+/* quarta vez que texto branco herdado cai em cima de um fundo que o tema
+   clareou: o verde Syndigo com branco da 2:1. Texto escuro, como em
+   .btn-success e .qa-destino-brasil. */
+.ocr-toggle.ativo{color:#052A00}
+
+/* o lado QA Hub dos codigos de subpasta ficou fora: .is usa var(--info) e
+   mudou sozinho, RT/AP estao hardcoded e nao mudaram. Sem isto a mesma
+   subpasta tem uma cor no index.html e outra no qa.html, e a equipe le
+   subpasta por cor. */
+.qa-acao-mini.rt{border-color:var(--syn-rt);color:var(--syn-rt)}
+.qa-acao-mini.ap{border-color:var(--syn-ap);color:var(--syn-ap)}
+.qa-miniatura.tem-rt{border-color:var(--syn-rt);box-shadow:0 0 0 2px var(--syn-rt)}
+.qa-miniatura.tem-ap{border-color:var(--syn-ap);box-shadow:0 0 0 2px var(--syn-ap)}
+.qa-legenda-cor.rt{background-color:var(--syn-rt)}
+.qa-legenda-cor.ap{background-color:var(--syn-ap)}
+
+/* O sphoto.css:412-416 redefine .btn-success com propriedade direta
+   (color:white), e nao pela API de variaveis do Bootstrap. Entao o
+   --bs-btn-color que este tema seta la em cima nunca e lido, e o branco
+   fica em cima do verde novo: 2.02:1, medido no navegador. Precisa ser
+   propriedade direta pra vencer. Vale pro botao Salvar, que e a acao
+   principal da tela de captura. */
+.btn-success{color:#052A00}
+.btn-success:hover{color:#052A00}
+
+/* ============================================================
+   Residuos de cor que sobraram do tema antigo (fechamento)
+
+   sphoto.css escreve estes hex direto na regra, sem variavel -
+   a redefinicao do :root la em cima nao alcanca nenhum deles.
+   ============================================================ */
+
+/* fundo do hover do botao de config: era azul MUI rgba(25,118,210,.1),
+   equivalente na mesma opacidade com o azul Syndigo. */
+.btn-config:hover{background-color:rgba(4,115,234,.1)}
+
+/* borda de linha de tabela: era #2a2a2a, mesmo papel de var(--border). */
+.table td{border-bottom-color:var(--border)}
+
+/* linha ativa da tabela: era tinta de azul antigo. Precisa de !important
+   pra vencer o !important que a propria regra base ja usa. */
+.table tbody tr.table-active,
+.table tbody tr.ativo{background-color:rgba(4,115,234,.12)!important}
+
+/* campo somente-leitura: borda era #2a2a2a (superficie/borda -> var(--border)). */
+.form-control:read-only{border-color:var(--border)}
+
+/* wrappers de checkbox grande (_coding, _ocr, subpasta): fundo era #333,
+   mesmo papel de var(--bg-input). */
+.check-coding-wrapper{background-color:var(--bg-input)}
+.check-ocr-wrapper{background-color:var(--bg-input)}
+.check-subpasta-wrapper{background-color:var(--bg-input)}
+
+/* hover do botao outline-secondary: fundo era #333 -> var(--bg-input). */
+.btn-outline-secondary:hover{background-color:var(--bg-input)}
+
+/* "x" de deletar em cima da miniatura: era vermelho bootstrap antigo
+   rgba(220,53,69,.9), equivalente com o --danger novo na mesma opacidade. */
+.miniatura .btn-deletar{background-color:rgba(229,72,77,.9)}
+
+/* legenda embaixo da miniatura (nome, resolucao, tamanho): #aaa sobre o
+   navy do body da ~8.1:1. var(--text-muted) cai pra ~4.65:1 (medido: card
+   #0A1B2A de fundo) - ainda acima do minimo 4.5:1, e mantem a leitura
+   "texto secundario" que o resto do tema ja usa pra esse papel. */
+.info-imagem{color:var(--text-muted)}
+
+/* spinner de carregamento: a base usa "border: 3px solid #333" (atalho
+   com LARGURA). Aqui so a cor - largura de borda e regra de layout,
+   fora do escopo deste arquivo. */
+.loading-spinner{border-color:var(--bg-input);border-top-color:var(--primary)}
+
+/* ============================================================
+   Contrastes marginais (residuo do tema antigo, item de acessibilidade)
+   ============================================================ */
+
+/* badge "indefinido" (qa.css) e status "aberto" (sphoto.css) usam
+   color:#fff sobre var(--danger) #E5484D = 3.92:1, abaixo do minimo.
+   Com o vermelho antigo #dc3545 dava 4.53:1 - decisao: escurecer o FUNDO
+   so destes badges e manter o texto branco (nao trocar pra texto escuro,
+   que ficaria estranho num alerta vermelho). #B8323A com branco = 5.91:1. */
+.qa-destino-indefinido{background-color:#B8323A}
+.status-aberto{background-color:#B8323A}
+
+/* botao outline-danger (ex: #btnDeletar) dentro de card/modal: texto
+   var(--danger) #E5484D sobre --bg-card #0A1B2A = 4.46:1, marginal.
+   Aqui e texto sobre fundo escuro, entao a saida e CLAREAR o vermelho do
+   texto (nao escurecer o fundo do card, que nao e nosso). #FF7A7E sobre
+   --bg-card = 6.93:1. sphoto.css:423 escreve color/border-color direto
+   (nao usa --bs-btn-color), entao a sobreposicao tem que ser propriedade
+   direta tambem. */
+.btn-outline-danger{color:#FF7A7E;border-color:#FF7A7E}
+.btn-outline-danger:hover{color:#fff}
+
+/* NAO MEXIDO DE PROPOSITO: form-check-input:checked usa o SVG branco de
+   check do Bootstrap por cima do preenchimento verde (~2:1). E um icone,
+   nao texto - a WCAG 1.4.11 (contraste de componente grafico) pede 3:1
+   pra elemento grafico essencial, mas aqui o preenchimento verde solido
+   ja e o sinal principal de "marcado"; o check e reforco redundante,
+   nao a unica pista. Trocar o SVG exigiria sobrescrever o data-uri do
+   Bootstrap (regra de layout/asset, fora do escopo "so cor" deste
+   arquivo) so pra ganhar contraste num detalhe que ja e redundante. */

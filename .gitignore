@@ -26,3 +26,7 @@ logs/
 
 # Perfil de navegador dedicado do SPhoto (criado pelo launcher.js em runtime)
 .perfil-navegador/
+
+# Scratch do fluxo de planejamento (relatorios, briefs, diffs de review).
+# Nao e artefato do produto e nao deve viajar para os terminais.
+.superpowers/

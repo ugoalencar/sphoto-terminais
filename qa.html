@@ -17,13 +17,24 @@
     <link rel="stylesheet" href="css/bootstrap-icons.css">
     <link rel="stylesheet" href="css/sphoto.css">
     <link rel="stylesheet" href="css/qa.css">
+
+    <!-- tema Syndigo: so cor (mais o bloco de tipografia dos campos de GTIN/OS).
+         Entra por ultimo pra sobrepor sphoto.css/qa.css, que ficam intocados por
+         serem gemeos dos outros pacotes. -->
+    <link rel="stylesheet" href="css/syndigo-tema.css">
 </head>
 <body>
     <div id="qaApp">
         <header class="header">
             <div class="header-inner">
                 <div class="header-left">
-                    <img src="img/icone.avif" alt="SPhoto" class="logo">
+                    <!-- SVG inline: server.js nao serve .svg (sem entrada em
+                         MIME_TYPES) e vira download em vez de imagem. Embutir
+                         evita mexer no server.js e reiniciar a porta 3000. -->
+                    <svg class="logo" viewBox="0 0 115 95" width="39" height="32" role="img" aria-label="Syndigo">
+                      <path d="M46.0664 0.3125H81.5315C86.3182 0.3125 90.2346 4.24153 90.2346 9.04368C90.2346 13.8458 86.3182 17.7749 81.5315 17.7749H46.0664C41.2797 17.7749 37.3633 13.8458 37.3633 9.04368C37.3633 4.24153 41.1709 0.3125 46.0664 0.3125ZM106.118 0.3125C101.331 0.3125 97.4147 4.24153 97.4147 9.04368C97.4147 13.8458 101.331 17.7749 106.118 17.7749C110.904 17.7749 114.821 13.8458 114.821 9.04368C114.821 4.24153 111.013 0.3125 106.118 0.3125ZM106.118 69.1797H46.0664C41.2797 69.1797 37.3633 65.2506 37.3633 60.4485C37.3633 55.6463 41.2797 51.7173 46.0664 51.7173H106.118C110.904 51.7173 114.821 55.6463 114.821 60.4485C114.93 65.2506 111.013 69.1797 106.118 69.1797Z" fill="#0473EA"/>
+                      <path d="M8.96873 25.9604H69.0201C73.8068 25.9604 77.7232 29.8895 77.7232 34.6916C77.7232 39.4938 73.8068 43.4228 69.0201 43.4228H8.96873C4.18202 43.4228 0.265625 39.4938 0.265625 34.6916C0.265625 29.8895 4.18202 25.9604 8.96873 25.9604ZM69.1289 94.8276H33.6638C28.877 94.8276 24.9607 90.8986 24.9607 86.0964C24.9607 81.2943 28.877 77.3653 33.6638 77.3653H69.1289C73.9156 77.3653 77.832 81.2943 77.832 86.0964C77.832 90.8986 73.9156 94.8276 69.1289 94.8276ZM8.96873 94.8276C13.7554 94.8276 17.6719 90.8986 17.6719 86.0964C17.6719 81.2943 13.7554 77.3653 8.96873 77.3653C4.18202 77.3653 0.265625 81.2943 0.265625 86.0964C0.265625 90.8986 4.18202 94.8276 8.96873 94.8276Z" fill="#38D200"/>
+                    </svg>
                     <span class="header-title">SPhoto QA Hub</span>
                     <span class="header-versao">{{ versaoSphoto }}</span>
                 </div>
