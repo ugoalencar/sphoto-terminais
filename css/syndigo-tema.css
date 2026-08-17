@@ -108,33 +108,17 @@
 /* ---- foco visivel de teclado (a estacao e usada muito no tab) ---- */
 :focus-visible{outline:2px solid #2E8FF5;outline-offset:2px}
 
-/* ---- trilho: o simbolo da Syndigo como indicador de etapa ----
-   Capturada > Finalizada > QA > Enviada.
-   Marcacao sugerida, para a lista de GTINs:
+/* ---- trilho: componente sugerido pelo material de marca da Syndigo
+   (indicador de etapa Capturada > Finalizada > QA > Enviada), nunca
+   implementado em nenhum HTML/JS dos tres pacotes. Removido por ser
+   codigo morto. */
 
-     <span class="syn-trilho">
-       <i class="feito"></i><i class="feito"></i><i></i><i></i>
-     </span>
-
-   Adicione a classe "feito" a cada etapa vencida; na quarta,
-   use "feito ultima" — o verde so aparece quando a foto saiu daqui. */
-.syn-trilho{display:inline-flex;flex-direction:column;gap:2px;width:26px;vertical-align:middle}
-.syn-trilho i{display:block;height:3px;border-radius:999px;background:#1E4363}
-.syn-trilho i:nth-child(1){width:16px}
-.syn-trilho i:nth-child(2){width:24px}
-.syn-trilho i:nth-child(3){width:11px}
-.syn-trilho i:nth-child(4){width:20px}
-.syn-trilho i.feito{background:#0473EA}
-.syn-trilho i.feito.ultima{background:#38D201}
-
-.syn-trilho.grande{width:82px;gap:5px}
-.syn-trilho.grande i{height:9px}
-.syn-trilho.grande i:nth-child(1){width:56px}
-.syn-trilho.grande i:nth-child(2){width:82px}
-.syn-trilho.grande i:nth-child(3){width:40px}
-.syn-trilho.grande i:nth-child(4){width:68px}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Respeita "reduzir movimento", mas preserva os indicadores de processamento:
+   sao o unico sinal de "esta rodando" das telas. Congelados, o operador nao
+   distingue processando de travado e clica de novo. */
+@media (prefers-reduced-motion:reduce){
+  *:not(.loading-spinner):not(.qa-girando){transition:none!important;animation:none!important}
+}
 
 /* ============================================================
    Residuos hardcoded do SPhoto
@@ -191,9 +175,10 @@
    Codigos de subpasta que sobraram, e uma correcao de contraste
    ============================================================ */
 
-/* .miniatura.tem-rt / .tem-ap existem no sphoto.css mas nada as aplica
-   hoje neste pacote (o JS so adiciona tem-coding, app.js:1040). Entram
-   por seguranca; NAO verificadas, porque nao aparecem. */
+/* .miniatura.tem-rt / .tem-ap existem no sphoto.css e SAO aplicadas: o
+   js/app.js:1042-1046 monta a classe dinamicamente por concatenacao
+   ('tem-' + tag.toLowerCase()), entao nao aparecem num grep da string
+   literal no HTML. As regras abaixo sao necessarias, nao defensivas. */
 .miniatura.tem-rt{border-color:var(--syn-rt);box-shadow:0 0 0 2px var(--syn-rt)}
 .miniatura.tem-ap{border-color:var(--syn-ap);box-shadow:0 0 0 2px var(--syn-ap)}
 
@@ -208,3 +193,19 @@
    escuro, o mesmo padrao que o material ja usa em .btn-success. */
 .qa-destino-btn.recorte.ativa,
 .qa-destino-btn.mockup.ativa{color:#052A00}
+
+/* quarta vez que texto branco herdado cai em cima de um fundo que o tema
+   clareou: o verde Syndigo com branco da 2:1. Texto escuro, como em
+   .btn-success e .qa-destino-brasil. */
+.ocr-toggle.ativo{color:#052A00}
+
+/* o lado QA Hub dos codigos de subpasta ficou fora: .is usa var(--info) e
+   mudou sozinho, RT/AP estao hardcoded e nao mudaram. Sem isto a mesma
+   subpasta tem uma cor no index.html e outra no qa.html, e a equipe le
+   subpasta por cor. */
+.qa-acao-mini.rt{border-color:var(--syn-rt);color:var(--syn-rt)}
+.qa-acao-mini.ap{border-color:var(--syn-ap);color:var(--syn-ap)}
+.qa-miniatura.tem-rt{border-color:var(--syn-rt);box-shadow:0 0 0 2px var(--syn-rt)}
+.qa-miniatura.tem-ap{border-color:var(--syn-ap);box-shadow:0 0 0 2px var(--syn-ap)}
+.qa-legenda-cor.rt{background-color:var(--syn-rt)}
+.qa-legenda-cor.ap{background-color:var(--syn-ap)}
