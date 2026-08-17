@@ -99,7 +99,9 @@
 .qa-top-tab-btn[aria-selected="true"],.qa-top-tab-btn.ativa{
   background-color:rgba(4,115,234,.22)}
 .qa-gtin-item.ativo{background-color:rgba(4,115,234,.14)}
-.qa-destino-eua{background-color:var(--syn-is)}
+/* texto escuro: o ciano Syndigo e claro demais para branco em cima
+   (2.4:1). O mesmo tratamento que .qa-destino-brasil ja recebia. */
+.qa-destino-eua{background-color:var(--syn-is);color:#04101A}
 .qa-destino-brasil{background-color:#38D201;color:#052A00}
 .qa-acao-mini.coding{border-color:var(--syn-coding);color:var(--syn-coding)}
 
