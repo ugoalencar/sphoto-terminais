@@ -218,3 +218,80 @@
    principal da tela de captura. */
 .btn-success{color:#052A00}
 .btn-success:hover{color:#052A00}
+
+/* ============================================================
+   Residuos de cor que sobraram do tema antigo (fechamento)
+
+   sphoto.css escreve estes hex direto na regra, sem variavel -
+   a redefinicao do :root la em cima nao alcanca nenhum deles.
+   ============================================================ */
+
+/* fundo do hover do botao de config: era azul MUI rgba(25,118,210,.1),
+   equivalente na mesma opacidade com o azul Syndigo. */
+.btn-config:hover{background-color:rgba(4,115,234,.1)}
+
+/* borda de linha de tabela: era #2a2a2a, mesmo papel de var(--border). */
+.table td{border-bottom-color:var(--border)}
+
+/* linha ativa da tabela: era tinta de azul antigo. Precisa de !important
+   pra vencer o !important que a propria regra base ja usa. */
+.table tbody tr.table-active,
+.table tbody tr.ativo{background-color:rgba(4,115,234,.12)!important}
+
+/* campo somente-leitura: borda era #2a2a2a (superficie/borda -> var(--border)). */
+.form-control:read-only{border-color:var(--border)}
+
+/* wrappers de checkbox grande (_coding, _ocr, subpasta): fundo era #333,
+   mesmo papel de var(--bg-input). */
+.check-coding-wrapper{background-color:var(--bg-input)}
+.check-ocr-wrapper{background-color:var(--bg-input)}
+.check-subpasta-wrapper{background-color:var(--bg-input)}
+
+/* hover do botao outline-secondary: fundo era #333 -> var(--bg-input). */
+.btn-outline-secondary:hover{background-color:var(--bg-input)}
+
+/* "x" de deletar em cima da miniatura: era vermelho bootstrap antigo
+   rgba(220,53,69,.9), equivalente com o --danger novo na mesma opacidade. */
+.miniatura .btn-deletar{background-color:rgba(229,72,77,.9)}
+
+/* legenda embaixo da miniatura (nome, resolucao, tamanho): #aaa sobre o
+   navy do body da ~8.1:1. var(--text-muted) cai pra ~4.65:1 (medido: card
+   #0A1B2A de fundo) - ainda acima do minimo 4.5:1, e mantem a leitura
+   "texto secundario" que o resto do tema ja usa pra esse papel. */
+.info-imagem{color:var(--text-muted)}
+
+/* spinner de carregamento: a base usa "border: 3px solid #333" (atalho
+   com LARGURA). Aqui so a cor - largura de borda e regra de layout,
+   fora do escopo deste arquivo. */
+.loading-spinner{border-color:var(--bg-input);border-top-color:var(--primary)}
+
+/* ============================================================
+   Contrastes marginais (residuo do tema antigo, item de acessibilidade)
+   ============================================================ */
+
+/* badge "indefinido" (qa.css) e status "aberto" (sphoto.css) usam
+   color:#fff sobre var(--danger) #E5484D = 3.92:1, abaixo do minimo.
+   Com o vermelho antigo #dc3545 dava 4.53:1 - decisao: escurecer o FUNDO
+   so destes badges e manter o texto branco (nao trocar pra texto escuro,
+   que ficaria estranho num alerta vermelho). #B8323A com branco = 5.91:1. */
+.qa-destino-indefinido{background-color:#B8323A}
+.status-aberto{background-color:#B8323A}
+
+/* botao outline-danger (ex: #btnDeletar) dentro de card/modal: texto
+   var(--danger) #E5484D sobre --bg-card #0A1B2A = 4.46:1, marginal.
+   Aqui e texto sobre fundo escuro, entao a saida e CLAREAR o vermelho do
+   texto (nao escurecer o fundo do card, que nao e nosso). #FF7A7E sobre
+   --bg-card = 6.93:1. sphoto.css:423 escreve color/border-color direto
+   (nao usa --bs-btn-color), entao a sobreposicao tem que ser propriedade
+   direta tambem. */
+.btn-outline-danger{color:#FF7A7E;border-color:#FF7A7E}
+.btn-outline-danger:hover{color:#fff}
+
+/* NAO MEXIDO DE PROPOSITO: form-check-input:checked usa o SVG branco de
+   check do Bootstrap por cima do preenchimento verde (~2:1). E um icone,
+   nao texto - a WCAG 1.4.11 (contraste de componente grafico) pede 3:1
+   pra elemento grafico essencial, mas aqui o preenchimento verde solido
+   ja e o sinal principal de "marcado"; o check e reforco redundante,
+   nao a unica pista. Trocar o SVG exigiria sobrescrever o data-uri do
+   Bootstrap (regra de layout/asset, fora do escopo "so cor" deste
+   arquivo) so pra ganhar contraste num detalhe que ja e redundante. */
