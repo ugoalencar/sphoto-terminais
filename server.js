@@ -340,11 +340,12 @@ async function salvarImagens(dados) {
             // como JPG na estrutura OCR - e so entao descarta o RAW. A ordem importa: se a
             // extracao falhar, o CR2 fica na temp e o fotografo nao perde a foto.
             if (modoOcr && !ehJpg && ehRawExibivel(nomeArquivo)) {
-                const preview = bytesParaExibir(origem);
-                if (!preview) {
+                const previewCheio = bytesParaExibir(origem);
+                if (!previewCheio) {
                     console.error('Modo OCR: sem preview embutido em', nomeArquivo, '- CR2 mantido na temp');
                     continue;
                 }
+                const preview = await imagemOcr.reduzirPreviewParaOcr(previewCheio);
                 const nomeSaida = dados.gtin + '_' + timestamp + '_' + contadorJpg + sufixosExtras + '.jpg';
                 const destinoOcr = path.join(pastaDestinoJpg, nomeSaida);
                 fs.writeFileSync(destinoOcr, preview);
